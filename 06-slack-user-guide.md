@@ -64,7 +64,9 @@ The agent watches more than one Kubernetes cluster (today `dev` and `stg`). Ever
 
 **Node alerts.** A MemoryPressure or DiskPressure RCA names what uses the node, inside pods and outside them (etcd, kubelet, containerd), with numbers, and says whether the host ran out or the pods reached the node's allocatable memory. On a control-plane node the fix is the machine's capacity: if an RCA there ever suggests a cordon or drain, the agent adds ":no_entry: Do not cordon or drain" in the thread — follow that, not the suggestion.
 
-**An alert that fires again** within an hour of resolving reopens its old thread with **🔁 Fired again** instead of starting a new investigation; the earlier analysis in that thread still applies.
+**An alert that fires again** within an hour of resolving reopens its old thread with **🔁 Fired again** instead of starting a new investigation; the earlier analysis in that thread still applies. One that fires again while its investigation is still running gets **🔁 Fired again while this investigation is still running** in that thread: the RCA on its way covers it.
+
+**If the agent restarts mid-investigation** it says so in the thread and picks the investigation up again there within a few minutes (**🔄 Picking this investigation up again**), or tells you the alert resolved meanwhile. Only after 30 minutes do you need to mention it.
 
 The agent's own short replies (the cluster question, the switch reminder) come in the language you wrote in.
 

@@ -102,6 +102,7 @@ Start from what you see, then check the likely cause:
 | An RCA says "no logs" while logs exist | The LogQL label or the PromQL metric name does not match what the shipper or the app emits | The tool result's explained-empty note (`noLogLines`, `unknown_metric`) |
 | A grounding warning under the RCA | The answer names a resource no tool returned | Treat the RCA as suspect; ask a follow-up in the thread |
 | "I restarted before I could answer this" in a thread | A pod restart interrupted the work | Mention the agent again in the thread |
+| "I will pick it up again in this thread" after a restart | A shutdown cut an alert investigation; it is kept 30 minutes in Redis (`resume:*`) | Nothing: the next pod runs it again within a minute or two if the alert still fires. Nothing after 30 minutes, or no Redis — mention the agent |
 | Pod won't start | An invalid `LLM_BACKEND_*` set, a malformed skill file, or a failed migration | The pod's first log lines name the cause |
 | Dashboard answers `503` | `DASHBOARD_PASSWORD` is not set | The Secret and the env var |
 | An RCA says the alert has no cluster label, confidence Low | The alert's series lack `cluster`, or name a cluster not in the registry | `count by (cluster)(up)` in Prometheus; the agent's `MCP_LOCAL_CLUSTER` / `MCP_SQS_CLUSTERS` |
